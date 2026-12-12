@@ -24,11 +24,11 @@ public final class SimplifiedHeuristicFunction implements HeuristicFunction {
             return +VICTORY_SCORE + depth;
         }
         
-        return evaluateDirection(board, 1,  0)  +
-               evaluateDirection(board, 0,  1)  +
+        return evaluateDirection(board, 1,  0) +
+               evaluateDirection(board, 0,  1) +
                evaluateDirection(board, 1, -1) +
                evaluateDirection(board, 1,  1);
-    }
+            }
 
     private static int evaluateDirection(ConnectFourBoard board, 
                                          int dx,
@@ -61,6 +61,13 @@ public final class SimplifiedHeuristicFunction implements HeuristicFunction {
                 if (isWithinBoard(x3, y3) && board.get(x3, y3) == player) {
                     sum += sign * THREE_BLOCKS_SCORE;
                 }
+                
+//                int x4 = x3 + dx;
+//                int y4 = y3 + dy;
+//                
+//                if (isWithinBoard(x4, y4) && board.get(x4, y4) == player) {
+//                    return sign * (VICTORY_SCORE + depth);
+//                }
             }
         }
         

@@ -5,9 +5,24 @@
     <artifactId>Connect4AIBots.java</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
+    
+    <dependencies>
+        <dependency>
+            <groupId>io.github.coderodde.statistics.run</groupId>
+            <artifactId>RunStatistics.java</artifactId>
+            <version>2.0.0</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.openjdk.jol</groupId>
+            <artifactId>jol-core</artifactId>
+            <version>0.17</version>
+        </dependency>
+    </dependencies>
+    
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
-        <exec.mainClass>io.github.coderodde.connect4.bots.Benchmark</exec.mainClass>
+        <exec.mainClass>io.github.coderodde.connect4.bots.benchmark.Benchmark</exec.mainClass>
     </properties>
 </project>
