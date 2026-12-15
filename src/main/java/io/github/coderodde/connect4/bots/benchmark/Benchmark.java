@@ -4,6 +4,7 @@ import io.github.coderodde.connect4.bots.AbstractAIBot;
 import io.github.coderodde.connect4.bots.AbstractAIBot.Result;
 import io.github.coderodde.connect4.bots.AlphaBetaPruningBot;
 import io.github.coderodde.connect4.bots.MinimaxBot;
+import io.github.coderodde.connect4.bots.NegaScoutBot;
 import io.github.coderodde.statistics.run.BenchmarkRunner;
 import io.github.coderodde.statistics.run.BenchmarkSummary;
 import io.github.coderodde.statistics.run.SignificanceLevel;
@@ -21,8 +22,8 @@ public final class Benchmark {
     
     private static final AbstractAIBot[] BOTS = {
         new MinimaxBot(),
-        new AlphaBetaPruningBot()
-//        new NegaScoutBot(),
+        new AlphaBetaPruningBot(),
+        new NegaScoutBot()
 //        new PVSBot(),
 //        new MTDfBot(),
 //        new SSSStarBot(),
