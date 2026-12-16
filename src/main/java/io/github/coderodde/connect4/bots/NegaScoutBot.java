@@ -80,7 +80,7 @@ public final class NegaScoutBot extends AbstractAIBot {
                 t = -negascoutImpl(board,
                                    depth - 1,
                                    -beta,
-                                   -t,
+                                   -alpha,
                                    opponent,
                                    heuristicFunction);
             }
@@ -142,7 +142,7 @@ public final class NegaScoutBot extends AbstractAIBot {
         }
         
         int best = -INF;
-        int b    = -INF;
+        int b    = beta;
         
         PlayerType opponent = playerType.flip();
         
@@ -164,7 +164,7 @@ public final class NegaScoutBot extends AbstractAIBot {
                 t = -negascoutImpl(board, 
                                    depth - 1,
                                    -beta,
-                                   -t,
+                                   -alpha,
                                    opponent,
                                    heuristicFunction);
             }
