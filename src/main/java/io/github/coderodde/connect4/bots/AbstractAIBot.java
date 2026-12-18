@@ -5,6 +5,7 @@ package io.github.coderodde.connect4.bots;
  */
 public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
                                                    MinimaxBot,
+                                                   MTDfBot,
                                                    NegaScoutBot,
                                                    PVSBot,
                                                    SSSStarBot {
