@@ -3,7 +3,11 @@ package io.github.coderodde.connect4.bots;
 /**
  * Specifies the API for the state movement algorithms.
  */
-public abstract class AbstractAIBot {
+public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
+                                                   MinimaxBot,
+                                                   NegaScoutBot,
+                                                   PVSBot,
+                                                   SSSStarBot {
 
     /**
      * The number of expansions.
