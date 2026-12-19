@@ -2,7 +2,6 @@ package io.github.coderodde.connect4.bots;
 
 import static io.github.coderodde.connect4.bots.PlayerType.MAXIMIZING_PLAYER;
 import static io.github.coderodde.connect4.bots.PlayerType.MINIMIZING_PLAYER;
-import static io.github.coderodde.connect4.bots.Shared.MOVE_ORDER;
 import java.util.Objects;
 
 /**
@@ -10,6 +9,10 @@ import java.util.Objects;
  */
 public final class AlphaBetaPruningBot extends AbstractAIBot {
 
+    public AlphaBetaPruningBot() {
+        super(null);
+    }
+    
     @Override
     public String getAlgorithmName() {
         return "Alpha-beta pruning";

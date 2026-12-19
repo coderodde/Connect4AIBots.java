@@ -1,5 +1,8 @@
 package io.github.coderodde.connect4.bots;
 
+import static io.github.coderodde.connect4.bots.PlayerType.MAXIMIZING_PLAYER;
+import java.util.Map;
+
 /**
  * Specifies the API for the state movement algorithms.
  */
@@ -9,6 +12,10 @@ public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
                                                    NegaScoutBot,
                                                    PVSBot,
                                                    SSSStarBot {
+    
+    protected static final int INF = Integer.MAX_VALUE;
+    
+    protected static final int[] MOVE_ORDER = { 3, 2, 4, 1, 5, 0, 6 };
 
     /**
      * The number of expansions.
@@ -19,6 +26,15 @@ public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
      * The number of leaves encountered.
      */
     protected int numberOfLeaves;
+    
+    protected final Map<TranspositionTableKey,
+                        TranspositionTableEntry> transpositionTable;
+    
+    protected AbstractAIBot(Map<TranspositionTableKey,
+                                TranspositionTableEntry> transpositionTable) {
+        
+        this.transpositionTable = transpositionTable;
+    }
     
     /**
      * Returns the next move starting from {@code board}.
@@ -59,6 +75,113 @@ public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
         numberOfLeaves     = 0;
     }
     
+    protected int alphaBetaWithMemory(ConnectFourBoard    board,
+                                      int                 depth,
+                                      int                 alpha,
+                                      int                 beta,
+                                      PlayerType          playerType,
+                                      HeuristicFunction   heuristicFunction) {
+        
+        TranspositionTableKey key = 
+            new TranspositionTableKey(board,
+                                      depth,
+                                      playerType);
+        
+        TranspositionTableEntry entry = 
+                transpositionTable.computeIfAbsent(
+                        key, _ -> new TranspositionTableEntry());
+        
+        if (entry.lowerBound >= beta) {
+            return entry.lowerBound;
+        }
+        
+        if (entry.upperBound <= alpha) {
+            return entry.upperBound;
+        }
+        
+        alpha = Math.max(alpha, entry.lowerBound);
+        beta  = Math.min(beta,  entry.upperBound);
+        
+        int originalAlpha = alpha;
+        int originalBeta  = beta;
+        
+        if (depth == 0 || board.isTerminal()) {
+            ++numberOfLeaves;
+            
+            int score = heuristicFunction.evaluate(board, depth);
+            
+            entry.lowerBound = score;
+            entry.upperBound = score;
+            
+            return score;
+        }
+        
+        ++numberOfExpansions;
+        
+        boolean maximizing = playerType == MAXIMIZING_PLAYER;
+        
+        int g = maximizing ? -INF
+                           : +INF;
+        
+        ConnectFourBoard bestMove = null;
+        
+        for (int column : MOVE_ORDER) {
+            
+            ConnectFourBoard childBoard = new ConnectFourBoard(board);
+            
+            if (!childBoard.makePly(column, playerType)) {
+                continue;
+            }
+            
+            int score = alphaBetaWithMemory(childBoard, 
+                                            depth - 1,
+                                            alpha,
+                                            beta, 
+                                            playerType.flip(),
+                                            heuristicFunction);
+            
+            if (maximizing) {
+                if (bestMove == null || g < score) {
+                    g        = score;
+                    bestMove = childBoard;
+                }
+            
+                alpha = Math.max(alpha, g);
+            } else {
+                if (bestMove == null || g > score) {
+                    g        = score;
+                    bestMove = childBoard;
+                }
+                
+                beta = Math.min(beta, g);
+            }
+            
+            if (alpha >= beta) {
+                break;
+            }
+        }
+        
+        if (g <= originalAlpha) {
+            entry.upperBound = Math.min(entry.upperBound, g);
+            
+            if (!maximizing) {
+                entry.bestMove = bestMove;
+            }
+        } else if (g >= originalBeta) {
+            entry.lowerBound = Math.max(entry.lowerBound, g);
+            
+            if (maximizing) {
+                entry.bestMove = bestMove;
+            }
+        } else {
+            entry.lowerBound = g;
+            entry.upperBound = g;
+            entry.bestMove   = bestMove;
+        }
+        
+        return g;
+    }
+    
     /**
      * Wraps the expansion and leaf counters with the input board.
      * 
@@ -70,5 +193,16 @@ public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
         return new Result(board, 
                           numberOfExpansions, 
                           numberOfLeaves);
+    }
+    
+    record TranspositionTableKey(ConnectFourBoard   board,
+                                 int                depth,
+                                 PlayerType         playerType) {}
+    
+    static final class TranspositionTableEntry {
+        int lowerBound = -INF;
+        int upperBound = +INF;
+        
+        ConnectFourBoard bestMove;
     }
 }

@@ -2,7 +2,6 @@ package io.github.coderodde.connect4.bots;
 
 import static io.github.coderodde.connect4.bots.ConnectFourBoard.COLUMNS;
 import static io.github.coderodde.connect4.bots.PlayerType.MAXIMIZING_PLAYER;
-import static io.github.coderodde.connect4.bots.Shared.MOVE_ORDER;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -14,7 +13,9 @@ import java.util.PriorityQueue;
  */
 public final class SSSStarBot extends AbstractAIBot {
 
-    private static final long INF = Long.MAX_VALUE;
+    public SSSStarBot() {
+        super(null);
+    }
     
     private enum Status {
         LIVE,
