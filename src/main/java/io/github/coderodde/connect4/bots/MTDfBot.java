@@ -1,5 +1,6 @@
 package io.github.coderodde.connect4.bots;
 
+import java.util.HashMap;
 import java.util.Objects;
 
 /**
@@ -8,14 +9,14 @@ import java.util.Objects;
 public final class MTDfBot extends AbstractAIBot {
     
     public MTDfBot() {
-        super(null);
+        super(new HashMap<>());
     }
     
     @Override
-    public Result search(ConnectFourBoard board, 
-                         int depth,
-                         PlayerType playerType, 
-                         HeuristicFunction heuristicFunction) {
+    public Result search(ConnectFourBoard   board, 
+                         int                depth,
+                         PlayerType         playerType, 
+                         HeuristicFunction  heuristicFunction) {
     
         Objects.requireNonNull(board);
         Objects.requireNonNull(playerType);
@@ -35,11 +36,18 @@ public final class MTDfBot extends AbstractAIBot {
             return wrapResults(null);
         }
         
-        return wrapResults(mtdf(board,
-                                depth,
-                                playerType,
-                                heuristicFunction,
-                                0));
+        int value = mtdf(board,
+                         depth,
+                         playerType,
+                         heuristicFunction,
+                         0);
+        
+        return wrapResults(
+                findBestMove(board, 
+                             depth,
+                             value, 
+                             playerType, 
+                             heuristicFunction));
     }
 
     @Override
@@ -47,11 +55,12 @@ public final class MTDfBot extends AbstractAIBot {
         return "MTD(f)";
     }
     
-    private ConnectFourBoard mtdf(ConnectFourBoard      board,
-                                  int                   depth,
-                                  PlayerType            playerType,
-                                  HeuristicFunction     heuristicFunction,
-                                  int                   firstGuess) {
+    private int mtdf(ConnectFourBoard      board,
+                     int                   depth,
+                     PlayerType            playerType,
+                     HeuristicFunction     heuristicFunction,
+                     int                   firstGuess) {
+        
         int g           = firstGuess;
         int lowerBound  = -INF;
         int upperBound  = +INF;
@@ -73,11 +82,6 @@ public final class MTDfBot extends AbstractAIBot {
             }
         }
         
-        TranspositionTableKey key = 
-                new TranspositionTableKey(board, 
-                                          depth,
-                                          playerType);
-        
-        return transpositionTable.get(key).bestMove;
+        return g;
     }
 }

@@ -453,20 +453,4 @@ public class ConnectFourBoard implements GameState<ConnectFourBoard> {
                 throw new IllegalStateException("Should not get here.");
         }
     }
-    
-    private int nextXIndex(final int x, final int y) {
-        return y * COLUMNS + x + 1;
-    }
-    
-    private int nextYIndex(final int x, final int y) {
-        return y * (COLUMNS + 1) + x;
-    }
-    
-    private int nextAscendingDiagonalIndex(final int x, final int y) {
-        return y * (COLUMNS - 1) + x - 1;
-    }
-    
-    private int nextDescendingDiagonalIndex(final int x, final int y) {
-        return y * (COLUMNS - 1) - x + 1;
-    }
 }

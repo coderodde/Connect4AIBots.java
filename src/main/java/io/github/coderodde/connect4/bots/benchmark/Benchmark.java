@@ -2,7 +2,9 @@ package io.github.coderodde.connect4.bots.benchmark;
 
 import io.github.coderodde.connect4.bots.AbstractAIBot;
 import io.github.coderodde.connect4.bots.AbstractAIBot.Result;
+import io.github.coderodde.connect4.bots.AlphaBetaDualStarBot;
 import io.github.coderodde.connect4.bots.AlphaBetaPruningBot;
+import io.github.coderodde.connect4.bots.AlphaBetaSSSStarBot;
 import io.github.coderodde.connect4.bots.MTDfBot;
 import io.github.coderodde.connect4.bots.MinimaxBot;
 import io.github.coderodde.connect4.bots.NegaScoutBot;
@@ -30,8 +32,8 @@ public final class Benchmark {
         new PVSBot(),
         new MTDfBot(),
         new SSSStarBot(),
-//        new AlphaBetaSSSStarBot(),
-//        new AlphaBetaDualStarBot(),
+        new AlphaBetaSSSStarBot(),
+        new AlphaBetaDualStarBot()
     };
     
     public static void main(String[] args) {

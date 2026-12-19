@@ -6,7 +6,9 @@ import java.util.Map;
 /**
  * Specifies the API for the state movement algorithms.
  */
-public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
+public abstract sealed class AbstractAIBot permits AlphaBetaDualStarBot,
+                                                   AlphaBetaPruningBot,
+                                                   AlphaBetaSSSStarBot,
                                                    MinimaxBot,
                                                    MTDfBot,
                                                    NegaScoutBot,
@@ -180,6 +182,77 @@ public abstract sealed class AbstractAIBot permits AlphaBetaPruningBot,
         }
         
         return g;
+    }
+    
+    protected ConnectFourBoard 
+        findBestMove(ConnectFourBoard   board,
+                     int                depth,
+                     int                value,
+                     PlayerType         playerType,
+                     HeuristicFunction  heuristicFunction) {
+            
+         PlayerType opponent = playerType.flip();
+         
+         ++numberOfExpansions;
+         
+         for (int x : MOVE_ORDER) {
+             if (!board.makePly(x, playerType)) {
+                 continue;
+             }
+             
+             int score = -alphaBetaWithMemory(board, 
+                                              depth - 1, 
+                                              -value,
+                                              -value + 1, 
+                                              playerType, 
+                                              heuristicFunction);
+             
+             if (score == value) {
+                 ConnectFourBoard result = new ConnectFourBoard(board);
+                 
+                 result.unmakePly(x);
+                 
+                 return result;
+             }
+             
+             board.unmakePly(x);
+         }
+         
+         throw new IllegalStateException("Should not get here.");
+    }
+    
+    protected ConnectFourBoard findBestMove(
+            ConnectFourBoard board,
+            int depth,
+            int value,
+            PlayerType playerType,
+            HeuristicFunction heuristicFunction,
+            Map<Integer, TranspositionTableEntry> transpositionTable) {
+        
+        PlayerType opponent = playerType.flip();
+        
+        ++numberOfExpansions;
+        
+        for (int x : MOVE_ORDER) {
+            if (!board.makePly(x, playerType)) {
+                continue;
+            }
+            
+            int score = -alphaBetaWithMemory(board, 
+                                             depth - 1,
+                                             -value, 
+                                             -value + 1, 
+                                             opponent, 
+                                             heuristicFunction);
+            
+            if (score >= value) {
+                return new ConnectFourBoard(board);
+            }
+            
+            board.unmakePly(x);
+        }
+        
+        throw new IllegalStateException("Should not get here.");
     }
     
     /**
