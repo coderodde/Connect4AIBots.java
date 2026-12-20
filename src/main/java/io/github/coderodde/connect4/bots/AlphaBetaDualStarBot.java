@@ -52,7 +52,7 @@ public final class AlphaBetaDualStarBot extends AbstractAIBot {
 
     @Override
     public String getAlgorithmName() {
-        return "AB-SSS*";
+        return "AB-DUAL*";
     }
     
     private int alphaBetaSSSStar(ConnectFourBoard   board,

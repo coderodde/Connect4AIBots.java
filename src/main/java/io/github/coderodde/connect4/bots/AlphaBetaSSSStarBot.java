@@ -67,7 +67,7 @@ public final class AlphaBetaSSSStarBot extends AbstractAIBot {
             gamma = g;
             
             g = alphaBetaWithMemory(board, 
-                                    depth - 1, 
+                                    depth, 
                                     gamma - 1, 
                                     gamma,
                                     playerType, 

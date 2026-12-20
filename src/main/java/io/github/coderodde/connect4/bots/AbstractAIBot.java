@@ -192,69 +192,45 @@ public abstract sealed class AbstractAIBot permits AlphaBetaDualStarBot,
                      HeuristicFunction  heuristicFunction) {
             
          PlayerType opponent = playerType.flip();
+         boolean maximizing  = playerType == MAXIMIZING_PLAYER;
          
          ++numberOfExpansions;
          
-         for (int x : MOVE_ORDER) {
-             if (!board.makePly(x, playerType)) {
+         for (int column : MOVE_ORDER) {
+             
+             ConnectFourBoard childBoard = new ConnectFourBoard(board);
+             
+             if (!childBoard.makePly(column, playerType)) {
                  continue;
              }
              
-             int score = -alphaBetaWithMemory(board, 
-                                              depth - 1, 
-                                              -value,
-                                              -value + 1, 
-                                              playerType, 
-                                              heuristicFunction);
-             
-             if (score == value) {
-                 ConnectFourBoard result = new ConnectFourBoard(board);
+             if (maximizing) {
+                 int score = alphaBetaWithMemory(childBoard, 
+                                                 depth - 1, 
+                                                 value - 1,
+                                                 value, 
+                                                 opponent, 
+                                                 heuristicFunction);
                  
-                 result.unmakePly(x);
-                 
-                 return result;
+                 if (score >= value) {
+                     return childBoard;
+                 }
+             } else {
+                 int score = alphaBetaWithMemory(childBoard,
+                                                 depth - 1,
+                                                 value,
+                                                 value + 1,
+                                                 opponent,
+                                                 heuristicFunction);
+                 if (score <= value) {
+                     return childBoard;
+                 }
              }
-             
-             board.unmakePly(x);
          }
          
          throw new IllegalStateException("Should not get here.");
     }
-    
-    protected ConnectFourBoard findBestMove(
-            ConnectFourBoard board,
-            int depth,
-            int value,
-            PlayerType playerType,
-            HeuristicFunction heuristicFunction,
-            Map<Integer, TranspositionTableEntry> transpositionTable) {
         
-        PlayerType opponent = playerType.flip();
-        
-        ++numberOfExpansions;
-        
-        for (int x : MOVE_ORDER) {
-            if (!board.makePly(x, playerType)) {
-                continue;
-            }
-            
-            int score = -alphaBetaWithMemory(board, 
-                                             depth - 1,
-                                             -value, 
-                                             -value + 1, 
-                                             opponent, 
-                                             heuristicFunction);
-            
-            if (score >= value) {
-                return new ConnectFourBoard(board);
-            }
-            
-            board.unmakePly(x);
-        }
-        
-        throw new IllegalStateException("Should not get here.");
-    }
-    
     /**
      * Wraps the expansion and leaf counters with the input board.
      * 
