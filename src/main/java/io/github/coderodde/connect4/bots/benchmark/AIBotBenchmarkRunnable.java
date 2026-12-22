@@ -6,7 +6,7 @@ import io.github.coderodde.connect4.bots.ConnectFourBoard;
 import io.github.coderodde.connect4.bots.HeuristicFunction;
 import io.github.coderodde.connect4.bots.PlayerType;
 import static io.github.coderodde.connect4.bots.PlayerType.MAXIMIZING_PLAYER;
-import io.github.coderodde.connect4.bots.SimplifiedHeuristicFunction;
+import io.github.coderodde.connect4.bots.DefaultHeuristicFunction;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -19,7 +19,7 @@ final class AIBotBenchmarkRunnable implements Runnable {
     private static final int DEPTH   = 4;
     private static final int REPEATS = 5;
     private static final HeuristicFunction HEURISTIC_FUNCTION = 
-            new SimplifiedHeuristicFunction();
+            new DefaultHeuristicFunction();
     
     private Result firstRunResult;
     private final AbstractAIBot bot;

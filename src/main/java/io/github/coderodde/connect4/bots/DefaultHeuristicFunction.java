@@ -8,7 +8,7 @@ import static io.github.coderodde.connect4.bots.PlayerType.MINIMIZING_PLAYER;
 /**
  *
  */
-public final class SimplifiedHeuristicFunction implements HeuristicFunction {
+public final class DefaultHeuristicFunction implements HeuristicFunction {
 
     private static final int TWO_BLOCKS_SCORE   = 1;
     private static final int THREE_BLOCKS_SCORE = 10;
