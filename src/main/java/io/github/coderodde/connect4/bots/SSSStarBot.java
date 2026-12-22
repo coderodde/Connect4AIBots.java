@@ -2,6 +2,7 @@ package io.github.coderodde.connect4.bots;
 
 import static io.github.coderodde.connect4.bots.ConnectFourBoard.COLUMNS;
 import static io.github.coderodde.connect4.bots.PlayerType.MAXIMIZING_PLAYER;
+import static io.github.coderodde.connect4.bots.PlayerType.MINIMIZING_PLAYER;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -65,7 +66,10 @@ public final class SSSStarBot extends AbstractAIBot {
         
         zeroCounters();
         
-        if (board.isTerminal()) {
+        if (board.isTie() ||
+            board.isWinningFor(MAXIMIZING_PLAYER) ||
+            board.isWinningFor(MINIMIZING_PLAYER)) {
+            
             ++numberOfLeaves;
             return wrapResults(null);
         }
@@ -113,10 +117,23 @@ public final class SSSStarBot extends AbstractAIBot {
                               open,
                               rootPlayerType);
                 
-            } else if (node.depth == 0 || node.board.isTerminal()) {
+            } else if (node.depth == 0 || 
+                       node.board.isWinningFor(MAXIMIZING_PLAYER) ||
+                       node.board.isWinningFor(MINIMIZING_PLAYER) ||
+                       node.board.isTie()) {
+                
                 ++numberOfLeaves;
                 
-                long score = heuristicFunction.evaluate(node.board, 
+                int score = node.board.isWinningFor(MAXIMIZING_PLAYER) ||
+                            node.board.isWinningFor(MINIMIZING_PLAYER) 
+                        ? heuristicFunction.evaluate(node.board, 
+                                                     node.depth)
+                        : node.board.isTie()
+                            ? 0
+                            : heuristicFunction.evaluate(node.board, 
+                                                         node.depth);
+                        
+                        heuristicFunction.evaluate(node.board, 
                                                         node.depth);
                 
                 if (rootPlayerType != MAXIMIZING_PLAYER) {

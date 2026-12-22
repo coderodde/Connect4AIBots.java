@@ -8,11 +8,8 @@ import java.util.List;
 /**
  * This class implements a board that corresponds to a game state in the game
  * search tree.
- * 
- * @version 1.0.0 (Jun 5, 2024)
- * @since 1.0.0 (Jun 5, 2024)
  */
-public class ConnectFourBoard implements GameState<ConnectFourBoard> {
+public class ConnectFourBoard {
 
     public static final int ROWS = 6;
     public static final int COLUMNS = 7;
@@ -48,20 +45,6 @@ public class ConnectFourBoard implements GameState<ConnectFourBoard> {
         return sb.toString();
     }
     
-    @Override
-    public List<ConnectFourBoard> expand(final PlayerType playerType) {
-        final List<ConnectFourBoard> children = new ArrayList<>(COLUMNS);
-        
-        for (int x = 0; x < COLUMNS; x++) {
-            if (notFullAtX(x)) {
-                children.add(dropAtX(x, playerType));
-            }
-        }
-        
-        return children;
-    }
-    
-    @Override
     public boolean isWinningFor(final PlayerType playerType) {
         return hasAscendingDiagonalStrike(playerType, VICTORY_LENGTH) ||
               hasDescendingDiagonalStrike(playerType, VICTORY_LENGTH) ||
@@ -69,7 +52,6 @@ public class ConnectFourBoard implements GameState<ConnectFourBoard> {
                         hasVerticalStrike(playerType, VICTORY_LENGTH);
     }
     
-    @Override
     public boolean isTie() {
         for (int x = 0; x < COLUMNS; x++) {
             if (get(x, 0) == null) {

@@ -33,7 +33,10 @@ public final class MinimaxBot extends AbstractAIBot {
         
         zeroCounters();
         
-        if (board.isTerminal()) {
+        if (board.isTie() ||
+            board.isWinningFor(MAXIMIZING_PLAYER) ||
+            board.isWinningFor(MINIMIZING_PLAYER)) {
+            
             ++numberOfLeaves;
             return wrapResults(null);
         }
@@ -71,7 +74,7 @@ public final class MinimaxBot extends AbstractAIBot {
         }
         
         if (bestColumn == -1) {
-            throw new IllegalStateException("fdfd");
+            throw new IllegalStateException("Shoould not get here.");
         }
         
         ConnectFourBoard bestMoveBoard = new ConnectFourBoard(board);

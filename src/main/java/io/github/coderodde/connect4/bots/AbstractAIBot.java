@@ -107,7 +107,7 @@ public abstract sealed class AbstractAIBot permits AlphaBetaDualStarBot,
         int originalAlpha = alpha;
         int originalBeta  = beta;
         
-        if (depth == 0 || board.isTerminal()) {
+        if (depth == 0 || board.isTie()) {
             ++numberOfLeaves;
             
             int score = heuristicFunction.evaluate(board, depth);

@@ -33,7 +33,9 @@ public final class AlphaBetaPruningBot extends AbstractAIBot {
         
         zeroCounters();
         
-        if (board.isTerminal()) {
+        if (board.isTie() || 
+            board.isWinningFor(MAXIMIZING_PLAYER) ||
+            board.isWinningFor(MINIMIZING_PLAYER)) {
             ++numberOfLeaves;
             return wrapResults(null);
         }
@@ -79,7 +81,7 @@ public final class AlphaBetaPruningBot extends AbstractAIBot {
         }
         
         if (bestColumn == -1) {
-            throw new IllegalStateException("fdfd");
+            throw new IllegalStateException("Should not get here.");
         }
         
         ConnectFourBoard bestMoveBoard = new ConnectFourBoard(board);

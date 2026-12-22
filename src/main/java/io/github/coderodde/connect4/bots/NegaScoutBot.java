@@ -28,7 +28,10 @@ public final class NegaScoutBot extends AbstractAIBot {
         
         zeroCounters();
         
-        if (board.isTerminal()) {
+        if (board.isTie() ||
+            board.isWinningFor(MAXIMIZING_PLAYER) ||
+            board.isWinningFor(MINIMIZING_PLAYER)) {
+            
             ++numberOfLeaves;
             return wrapResults(null);
         }

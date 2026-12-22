@@ -1,5 +1,7 @@
 package io.github.coderodde.connect4.bots;
 
+import static io.github.coderodde.connect4.bots.PlayerType.MAXIMIZING_PLAYER;
+import static io.github.coderodde.connect4.bots.PlayerType.MINIMIZING_PLAYER;
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -28,7 +30,10 @@ public final class MTDfBot extends AbstractAIBot {
         zeroCounters();
         transpositionTable.clear();
         
-        if (board.isTerminal()) {
+        if (board.isTie() ||
+            board.isWinningFor(MAXIMIZING_PLAYER) ||
+            board.isWinningFor(MINIMIZING_PLAYER)) {
+            
             ++numberOfLeaves;
             return wrapResults(null);
         }
