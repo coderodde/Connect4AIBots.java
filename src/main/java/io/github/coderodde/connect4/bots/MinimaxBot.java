@@ -4,9 +4,6 @@ import static io.github.coderodde.connect4.bots.PlayerType.MAXIMIZING_PLAYER;
 import static io.github.coderodde.connect4.bots.PlayerType.MINIMIZING_PLAYER;
 import java.util.Objects;
 
-/**
- *
- */
 public final class MinimaxBot extends AbstractAIBot {
 
     public MinimaxBot() {

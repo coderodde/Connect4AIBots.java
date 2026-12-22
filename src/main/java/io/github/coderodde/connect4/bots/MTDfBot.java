@@ -3,9 +3,6 @@ package io.github.coderodde.connect4.bots;
 import java.util.HashMap;
 import java.util.Objects;
 
-/**
- *
- */
 public final class MTDfBot extends AbstractAIBot {
     
     public MTDfBot() {

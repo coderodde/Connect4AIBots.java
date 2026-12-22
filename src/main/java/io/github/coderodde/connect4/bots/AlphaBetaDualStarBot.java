@@ -4,9 +4,6 @@ import static io.github.coderodde.connect4.bots.AbstractAIBot.INF;
 import java.util.HashMap;
 import java.util.Objects;
 
-/**
- *
- */
 public final class AlphaBetaDualStarBot extends AbstractAIBot {
     
     public AlphaBetaDualStarBot() {

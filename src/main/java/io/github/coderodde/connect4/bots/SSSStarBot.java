@@ -8,9 +8,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.PriorityQueue;
 
-/**
- * 
- */
 public final class SSSStarBot extends AbstractAIBot {
 
     public SSSStarBot() {
